@@ -86,20 +86,33 @@ export default function ContactPage() {
         description="Have questions or ready to book? Reach out to our Bhubaneswar team for weddings, corporate events, and bespoke catering."
         breadcrumb="Contact"
         rightSlot={
-          <a
-            href={`tel:${config.contact.phone.primary.replace(/\s/g, "")}`}
-            className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 hover:border-amber-400/60 px-6 py-4 flex items-center gap-4 transition"
-          >
+          <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-6 py-4 flex items-center gap-4">
             <div className="w-10 h-10 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
               <Phone className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs text-blue-200">Direct Helpline</div>
-              <div className="text-base font-bold text-white">
-                {config.contact.phone.primary}
+              <div className="text-xs text-blue-200 mb-0.5">Call Us</div>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+                <a
+                  href={`tel:${config.contact.phone.primary.replace(/\s/g, "")}`}
+                  className="text-sm sm:text-base font-bold text-white hover:text-amber-400 transition"
+                >
+                  {config.contact.phone.primary}
+                </a>
+                {config.contact.phone.secondary && (
+                  <>
+                    <span className="hidden sm:inline text-white/30">|</span>
+                    <a
+                      href={`tel:${config.contact.phone.secondary.replace(/\s/g, "")}`}
+                      className="text-sm sm:text-base font-bold text-white hover:text-amber-400 transition"
+                    >
+                      {config.contact.phone.secondary}
+                    </a>
+                  </>
+                )}
               </div>
             </div>
-          </a>
+          </div>
         }
       />
 

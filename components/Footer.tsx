@@ -43,12 +43,24 @@ export default function Footer() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-white/25 bg-white/5 hover:bg-white/15 text-white px-6"
+                  className="border-white/25 bg-white/5 hover:bg-white/15 text-white px-5"
                 >
                   <Phone className="mr-2 w-4 h-4 text-amber-400" />
                   {config.contact.phone.primary}
                 </Button>
               </a>
+              {config.contact.phone.secondary && (
+                <a href={`tel:${config.contact.phone.secondary.replace(/\s/g, "")}`}>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white/25 bg-white/5 hover:bg-white/15 text-white px-5"
+                  >
+                    <Phone className="mr-2 w-4 h-4 text-amber-400" />
+                    {config.contact.phone.secondary}
+                  </Button>
+                </a>
+              )}
             </div>
           </div>
         </div>
