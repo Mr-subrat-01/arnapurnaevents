@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -12,6 +13,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { config } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Privacy Policy for Arnapurna Events & Cater: how we collect, use, and protect your personal information.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+};
 
 export default function PrivacyPolicyPage() {
   const sections = [
@@ -239,7 +249,7 @@ export default function PrivacyPolicyPage() {
                     <Card className="bg-red-50 border-2 border-red-200 mb-4">
                       <CardContent className="p-6">
                         <p className="text-red-900 font-semibold mb-2">
-                          ⚠️ We do not sell, trade, or rent your personal
+                          We do not sell, trade, or rent your personal
                           information to third parties.
                         </p>
                       </CardContent>

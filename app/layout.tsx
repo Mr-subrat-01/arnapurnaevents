@@ -5,13 +5,18 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import NextTopLoader from "nextjs-toploader";
 import { config } from "@/lib/config";
+import { getImageUrl } from "@/lib/images";
 import JsonLd from "@/components/JsonLd";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.arnapurnaevents.in"),
   // Basic Metadata
-  title: config.company.title,
+  title: {
+    default: config.company.title,
+    template: "%s | Arnapurna Events & Cater",
+  },
   description: "Arnapurna Events & Cater (AEC BBSR) - Leading event management company in Bhubaneswar. Professional wedding planning, corporate events, DJ nights, and catering services. Call now for unforgettable celebrations in Odisha.",
   keywords: ["Arnapurna Events", "Arnapurna Events & Cater", "AEC BBSR", "Arnapurna Events BBSR", "event management Bhubaneswar", "wedding planners Bhubaneswar", "corporate events Odisha", "DJ nights BBSR"],
   authors: [{ name: "Arnapurna Events & Cater" }],
@@ -26,28 +31,31 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.arnapurnaevents.in/assets/33X33_Logo_GOLD_1200x630.png",
+        url: getImageUrl("/og-image.png"),
         width: 1200,
         height: 630,
-        alt: "Arnapurna Events & Cater Logo",
+        alt: "Arnapurna Events & Cater - Bhubaneswar",
       },
     ],
   },
 
+  twitter: {
+    card: "summary_large_image",
+    title: "Arnapurna Events & Cater - Premier Event Management in Bhubaneswar",
+    description: "Professional wedding planning, corporate events, DJ nights, and catering services in Bhubaneswar, Odisha.",
+    images: [getImageUrl("/og-image.png")],
+  },
+
   // Icons
   icons: {
-    icon: "/assets/33X33_Logo_GOLD.png",
+    icon: "/favicon.ico",
+    apple: getImageUrl("/logo.png"),
   },
 
   // Robots
   robots: {
     index: true,
     follow: true,
-  },
-
-  // Alternate Languages
-  alternates: {
-    canonical: "https://www.arnapurnaevents.in",
   },
 
   // Other Metadata
@@ -60,11 +68,6 @@ export const metadata: Metadata = {
     email: false,
     address: false,
     telephone: false,
-  },
-
-  // Verification
-  verification: {
-    google: "your-google-site-verification-code", // Add your Google verification code
   },
 };
 export const viewport: Viewport = {

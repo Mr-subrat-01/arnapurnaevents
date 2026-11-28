@@ -23,7 +23,7 @@ export const config = {
     },
     email: {
       primary: "mail@arnapurnaevents.in",
-      secondary: "****************",
+      secondary: "",
     },
     address: {
       line1: "Panchasakha Nagar",
@@ -97,7 +97,7 @@ export const config = {
 
   // Copyright
   copyright: {
-    year: "2025",
+    year: new Date().getFullYear().toString(),
     company: "Arnapurna Events & Cater",
   },
 

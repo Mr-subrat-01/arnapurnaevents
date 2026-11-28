@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -8,17 +10,29 @@ import {
   Target,
   Lightbulb,
   Shield,
-  Sparkles,
+  CalendarCheck,
   CheckCircle2,
   TrendingUp,
 } from "lucide-react";
-import Image from "next/image";
 import { config } from "@/lib/config";
+import { getImageUrl } from "@/lib/images";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import CountUp from "@/components/CountUp";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn about Arnapurna Events & Cater (AEC BBSR), crafting unforgettable weddings, corporate events, and celebrations in Bhubaneswar since 2018.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 export default function AboutPage() {
   const stats = [
     {
-      icon: <Sparkles className="w-8 h-8" />,
+      icon: <CalendarCheck className="w-8 h-8" />,
       value: config.stats.eventsCompleted,
       label: "Events Completed",
       color: "from-blue-500 to-blue-600",
@@ -89,55 +103,49 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-sky-50">
-      {/* Hero Section */}
-      <section className="relative bg-linear-to-br from-blue-900 via-blue-800 to-slate-900 text-white py-24 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-6 bg-amber-500/20 text-amber-300 border-amber-500/50 text-sm">
-              <Target className="w-4 h-4 mr-2" />
-              About {config.company.name}
-            </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-              Crafting Unforgettable
-              <span className="block mt-2 bg-linear-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent">
-                Celebrations Since {config.company.foundedYear}
-              </span>
-            </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
-              We transform ordinary moments into extraordinary memories through
-              exceptional event planning, creative design, and flawless
-              execution.
-            </p>
+      <PageHero
+        eyebrow={`About ${config.company.name}`}
+        title="Crafting Unforgettable Celebrations"
+        highlight={`Since ${config.company.foundedYear}`}
+        description="We transform ordinary moments into extraordinary memories through thoughtful event planning, creative design, and flawless execution."
+        breadcrumb="About Us"
+        rightSlot={
+          <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-6 py-4 flex items-center gap-6">
+            <div>
+              <div className="text-2xl font-bold text-amber-400">
+                <CountUp value={config.stats.eventsCompleted} />
+              </div>
+              <div className="text-xs text-blue-100">Events Completed</div>
+            </div>
+            <div className="h-8 w-px bg-white/20" />
+            <div>
+              <div className="text-2xl font-bold text-white">
+                <CountUp value={config.stats.successRate} />
+              </div>
+              <div className="text-xs text-blue-100">Success Rate</div>
+            </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Stats Section */}
-      <section className="py-12 -mt-16 relative z-20">
+      <section className="py-10 relative z-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
-              <Card
-                key={index}
-                className="border-2 border-blue-100 hover:border-amber-400 hover:shadow-2xl transition-all duration-300 bg-white"
-              >
-                <CardContent className="p-6 text-center">
-                  <div
-                    className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-linear-to-br ${stat.color} text-white mb-4`}
-                  >
-                    {stat.icon}
-                  </div>
-                  <div className="text-4xl font-bold bg-gradient-to-r from-blue-900 to-blue-700 bg-clip-text text-transparent mb-2">
-                    {stat.value}
-                  </div>
-                  <p className="text-gray-600 font-medium">{stat.label}</p>
-                </CardContent>
-              </Card>
+              <Reveal key={index} delay={index * 70}>
+                <Card className="h-full border border-slate-200 hover:border-amber-400 shadow-xs hover:shadow-md transition-all duration-200 bg-white py-0">
+                  <CardContent className="p-6 text-center">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-950/5 text-blue-900 mb-3">
+                      {stat.icon}
+                    </div>
+                    <div className="text-3xl font-bold text-slate-900 mb-1">
+                      <CountUp value={stat.value} />
+                    </div>
+                    <p className="text-slate-600 text-sm font-medium">{stat.label}</p>
+                  </CardContent>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -146,7 +154,7 @@ export default function AboutPage() {
       {/* Story Section */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
+          <div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Left - Image */}
               <div className="relative">
@@ -154,8 +162,12 @@ export default function AboutPage() {
                 <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-blue-400/20 rounded-3xl -z-10"></div>
                 <Card className="overflow-hidden border-4 border-white shadow-2xl py-0">
                   <img
-                    src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=600&fit=crop"
-                    alt="Event Planning"
+                    src={getImageUrl("/images/image-2.webp")}
+                    alt="Wedding and event setup by Arnapurna Events & Cater"
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-[500px] object-cover"
                   />
                 </Card>
@@ -216,26 +228,23 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, index) => (
-              <Card
-                key={index}
-                className="group hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-amber-400"
-              >
-                <CardContent className="p-8 text-center">
-                  <div
-                    className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-linear-to-br ${value.color} text-white mb-6 group-hover:scale-110 transition-transform`}
-                  >
-                    {value.icon}
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">
-                    {value.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {value.description}
-                  </p>
-                </CardContent>
-              </Card>
+              <Reveal key={index} delay={index * 70}>
+                <Card className="group h-full bg-slate-50/70 hover:bg-white shadow-xs hover:shadow-md transition-all duration-200 border border-slate-200 hover:border-amber-400 py-0">
+                  <CardContent className="p-6">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-950/5 text-blue-900 group-hover:bg-amber-500 group-hover:text-white mb-4 transition-colors">
+                      {value.icon}
+                    </div>
+                    <h3 className="text-lg font-bold mb-2 text-slate-900">
+                      {value.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {value.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -244,7 +253,7 @@ export default function AboutPage() {
       {/* Why Choose Us */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
+          <div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Left - Why Choose */}
               <div>
@@ -361,28 +370,6 @@ export default function AboutPage() {
         </div>
       </section> */}
 
-      {/* CTA Section */}
-      {/* <section className="py-20 bg-linear-to-br from-blue-900 via-blue-800 to-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-        </div>
-
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Create Something Amazing?
-          </h2>
-          <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
-            Let's turn your vision into reality. Contact us today to start
-            planning your perfect event.
-          </p>
-          <a href="/contact">
-            <button className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-8 rounded-lg text-lg shadow-lg shadow-amber-500/50 transition">
-              Get Started Now
-            </button>
-          </a>
-        </div>
-      </section> */}
     </div>
   );
 }

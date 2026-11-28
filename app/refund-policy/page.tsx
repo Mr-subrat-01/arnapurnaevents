@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -13,6 +14,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { config } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Refund Policy",
+  description:
+    "Cancellation and Refund Policy for event bookings with Arnapurna Events & Cater in Bhubaneswar.",
+  alternates: {
+    canonical: "/refund-policy",
+  },
+};
 
 export default function RefundPolicyPage() {
   const refundTimeline = [
@@ -269,7 +279,7 @@ export default function RefundPolicyPage() {
                     </p>
                     <div className="space-y-3">
                       {[
-                        "Submit cancellation request in writing via email to info@annapurnaevents.com",
+                        "Submit cancellation request in writing via email to mail@arnapurnaevents.in",
                         "Include your booking reference number and event details",
                         "We will acknowledge receipt within 24-48 hours",
                         "Refund processing begins after written confirmation",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -13,6 +14,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { config } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description:
+    "Terms and Conditions for event management and catering services provided by Arnapurna Events & Cater.",
+  alternates: {
+    canonical: "/terms-conditions",
+  },
+};
 
 export default function TermsConditionsPage() {
   const sections = [
@@ -244,7 +254,7 @@ export default function TermsConditionsPage() {
                     <Card className="bg-linear-to-br from-red-50 to-rose-50 border-2 border-red-200 mb-6">
                       <CardContent className="p-6">
                         <p className="text-red-900 font-semibold m-0">
-                          ⚠️ Cancellations must be submitted in writing via
+                          Cancellations must be submitted in writing via
                           email. The cancellation date is considered as the date
                           we receive your written notice.
                         </p>

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getImageUrl } from "@/lib/images";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,10 +25,11 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-2">
             <div className="p-1 rounded-full ">
               <img
-                src="/logo-black.png"
-                alt="Logo"
+                src={getImageUrl("/logo-black.png")}
+                alt="Arnapurna Events & Cater Logo"
                 width={52}
                 height={52}
+                decoding="async"
                 className="object-contain"
               />
             </div>
@@ -53,6 +55,9 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
             className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition"
             onClick={() => setIsOpen(!isOpen)}
           >

@@ -141,7 +141,7 @@ export default function ContactForm() {
                   defaultValue={field.value}
                 >
                   <FormControl>
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select event type" />
                     </SelectTrigger>
                   </FormControl>

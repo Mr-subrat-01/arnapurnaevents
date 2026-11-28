@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   Card,
   CardContent,
@@ -8,8 +9,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import { getImageUrl } from "@/lib/images";
 import {
-  Sparkles,
+  Crown,
   Cake,
   Briefcase,
   Music,
@@ -23,10 +27,30 @@ import {
   Calendar,
 } from "lucide-react";
 
+export const metadata: Metadata = {
+  title: "Our Services",
+  description:
+    "Explore wedding planning, birthday parties, corporate events, DJ nights, house warmings, and full-service catering in Bhubaneswar by Arnapurna Events & Cater.",
+  alternates: {
+    canonical: "/services",
+  },
+};
+
+const serviceImages = [
+  getImageUrl("/images/image-1.webp"),
+  getImageUrl("/images/image-3.webp"),
+  getImageUrl("/images/image-5.webp"),
+  getImageUrl("/images/image-7.webp"),
+  getImageUrl("/images/image-9.webp"),
+  getImageUrl("/images/image-10.webp"),
+  getImageUrl("/images/image-11.webp"),
+  getImageUrl("/images/image-12.webp"),
+];
+
 export default function ServicesPage() {
   const services = [
     {
-      icon: <Sparkles className="w-16 h-16" />,
+      icon: <Crown className="w-16 h-16" />,
       title: "Wedding Events",
       tagline: "Your Dream Wedding Awaits",
       description:
@@ -216,33 +240,23 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-sky-50">
-      {/* Hero Section */}
-      <section className="relative bg-linear-to-br from-blue-900 via-blue-800 to-slate-900 text-white py-24 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-6 bg-amber-500/20 text-amber-300 border-amber-500/50 text-sm">
-              <Star className="w-4 h-4 mr-2" />
-              Our Services
-            </Badge>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-              Comprehensive Event
-              <span className="block mt-2 bg-linear-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent">
-                Management Solutions
-              </span>
-            </h1>
-            <p className="text-xl text-blue-100 leading-relaxed max-w-3xl mx-auto">
-              From intimate gatherings to grand celebrations, we bring your
-              vision to life with creativity, professionalism, and meticulous
-              attention to detail.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Our Services"
+        title="Comprehensive Event"
+        highlight="Management Solutions"
+        description="From intimate gatherings to grand celebrations, we bring your vision to life with creativity, professionalism, and meticulous attention to detail."
+        breadcrumb="Services"
+        rightSlot={
+          <Link href="/contact">
+            <Button
+              size="lg"
+              className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-6"
+            >
+              Request Custom Quote <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
+        }
+      />
 
       {/* Services Grid */}
       <section className="py-20">
@@ -251,14 +265,12 @@ export default function ServicesPage() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className={`${
-                  index % 2 === 0 ? "" : "bg-white"
-                } rounded-3xl p-8 md:p-12`}
+                className={`${index % 2 === 0 ? "" : "bg-white"
+                  } rounded-3xl p-8 md:p-12`}
               >
                 <div
-                  className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                    index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                  }`}
+                  className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""
+                    }`}
                 >
                   {/* Service Info */}
                   <div className={index % 2 === 1 ? "lg:order-2" : ""}>
@@ -303,10 +315,12 @@ export default function ServicesPage() {
                       className={`overflow-hidden border-4 ${service.borderColor} shadow-2xl py-0`}
                     >
                       <img
-                        src={`https://images.unsplash.com/photo-${
-                          index % 2 === 0 ? "1519167758495" : "1464366400600"
-                        }-ac4416dd2d65?w=800&h=600&fit=crop`}
-                        alt={service.title}
+                        src={serviceImages[index % serviceImages.length]}
+                        alt={`${service.title} by Arnapurna Events & Cater`}
+                        width={1200}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-[400px] object-cover hover:scale-110 transition-transform duration-500"
                       />
                     </Card>
@@ -334,60 +348,33 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {process.map((item, index) => (
-              <Card
-                key={index}
-                className="relative group hover:shadow-2xl transition-all border-2 border-blue-100 hover:border-amber-400"
-              >
-                <CardContent className="p-8 text-center">
-                  <div className="text-6xl font-bold text-amber-400/20 mb-4 group-hover:text-amber-400/40 transition">
-                    {item.step}
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </CardContent>
-                {index < process.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                    <ArrowRight className="w-8 h-8 text-amber-400" />
-                  </div>
-                )}
-              </Card>
+              <Reveal key={index} delay={index * 80}>
+                <Card className="h-full relative group hover:shadow-md transition-all border border-slate-200 hover:border-amber-400">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-6xl font-bold text-amber-400/30 mb-4 group-hover:text-amber-400/50 transition">
+                      {item.step}
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 text-gray-900">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </CardContent>
+                  {index < process.length - 1 && (
+                    <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2">
+                      <ArrowRight className="w-8 h-8 text-amber-400" />
+                    </div>
+                  )}
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      {/* <section className="py-20 bg-linear-to-br from-blue-900 via-blue-800 to-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-        </div>
-
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <Calendar className="w-16 h-16 mx-auto mb-6 text-amber-400" />
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Plan Your Perfect Event?
-          </h2>
-          <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
-            Contact us today to discuss your requirements and receive a
-            customized quote
-          </p>
-          <Link href="/contact">
-            <Button
-              size="lg"
-              className="text-lg px-8 py-6 bg-linear-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 shadow-lg shadow-amber-500/50"
-            >
-              Get Started Now <ArrowRight className="ml-2" />
-            </Button>
-          </Link>
-        </div>
-      </section> */}
     </div>
   );
 }

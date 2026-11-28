@@ -1,4 +1,5 @@
 import { config } from "@/lib/config";
+import { getImageUrl } from "@/lib/images";
 
 export default function JsonLd() {
   // WebSite schema for site name
@@ -14,7 +15,7 @@ export default function JsonLd() {
   // LocalBusiness schema for business info
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "EventPlanner"],
     "@id": "https://www.arnapurnaevents.in/#business",
     name: config.company.name,
     alternateName: "AEC BBSR",
@@ -23,8 +24,8 @@ export default function JsonLd() {
     telephone: config.contact.phone.primary,
     email: config.contact.email.primary,
     foundingDate: config.company.foundedYear,
-    image: "https://www.arnapurnaevents.in/assets/33X33_Logo_GOLD.png",
-    logo: "https://www.arnapurnaevents.in/assets/33X33_Logo_GOLD.png",
+    image: getImageUrl("/og-image.png"),
+    logo: getImageUrl("/logo.png"),
     address: {
       "@type": "PostalAddress",
       streetAddress: config.contact.address.line1,
@@ -46,7 +47,7 @@ export default function JsonLd() {
     ],
     openingHours: ["Mo-Fr 09:00-20:00", "Sa 10:00-18:00"],
     priceRange: "₹₹₹",
-    areaServed: "Bhubaneswar",
+    areaServed: ["Bhubaneswar", "Odisha"],
   };
 
   return (

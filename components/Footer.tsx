@@ -2,103 +2,53 @@ import Link from "next/link";
 import {
   Facebook,
   Instagram,
-  Twitter,
   Mail,
   Phone,
-  MapPin,
-  Sparkles,
   Youtube,
   Linkedin,
+  ArrowRight,
 } from "lucide-react";
 import { config } from "@/lib/config";
+import { getImageUrl } from "@/lib/images";
+import { Button } from "@/components/ui/button";
 
 export default function Footer() {
   return (
-    <footer className="bg-linear-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
-      {/* Google Maps Section */}
+    <footer className="bg-linear-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
+      {/* Integrated Footer CTA */}
       <div className="border-b border-white/10">
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold mb-2">Visit Our Office</h3>
-            <p className="text-gray-300">
-              Come meet us in person or reach out online
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* Map */}
-            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-500/30 h-[400px]">
-              <iframe
-                src={config.maps.embedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`${config.company.name} Location`}
-              ></iframe>
+        <div className="container mx-auto px-4 py-12 md:py-14">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">
+                Plan With Us
+              </p>
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                Ready to Plan Your Next Celebration?
+              </h2>
+              <p className="text-gray-300 text-sm md:text-base">
+                Speak with our Bhubaneswar team for tailored event planning, decor, and full-service catering.
+              </p>
             </div>
-
-            {/* Contact Info Cards */}
-            <div className="space-y-6">
-              <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition">
-                <div className="flex items-start gap-4">
-                  <div className="bg-amber-500/20 p-3 rounded-lg">
-                    <MapPin className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-2 text-amber-400">
-                      Address
-                    </h4>
-                    <p className="text-gray-300 leading-relaxed">
-                      {config.contact.address.line1}
-                      <br />
-                      {config.contact.address.line2}
-                      <br />
-                      {config.contact.address.country}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition">
-                <div className="flex items-start gap-4">
-                  <div className="bg-amber-500/20 p-3 rounded-lg">
-                    <Phone className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-2 text-amber-400">
-                      Phone
-                    </h4>
-                    <p className="text-gray-300">
-                      {config.contact.phone.primary}
-                    </p>
-                    <p className="text-gray-300">
-                      {config.contact.phone.secondary}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition">
-                <div className="flex items-start gap-4">
-                  <div className="bg-amber-500/20 p-3 rounded-lg">
-                    <Mail className="w-6 h-6 text-amber-400" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-2 text-amber-400">
-                      Email
-                    </h4>
-                    <p className="text-gray-300">
-                      {config.contact.email.primary}
-                    </p>
-                    <p className="text-gray-300">
-                      {config.contact.email.secondary}
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link href="/contact">
+                <Button
+                  size="lg"
+                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-6"
+                >
+                  Book Consultation <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </Link>
+              <a href={`tel:${config.contact.phone.primary.replace(/\s/g, "")}`}>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white/25 bg-white/5 hover:bg-white/15 text-white px-6"
+                >
+                  <Phone className="mr-2 w-4 h-4 text-amber-400" />
+                  {config.contact.phone.primary}
+                </Button>
+              </a>
             </div>
           </div>
         </div>
@@ -112,10 +62,12 @@ export default function Footer() {
             <div className="flex items-center gap-2 mb-4">
               <div className="p-1 rounded-full bg-white/0 backdrop-blur-sm drop-shadow-md">
                 <img
-                  src="/logo.png"
-                  alt="Logo"
+                  src={getImageUrl("/logo.png")}
+                  alt="Arnapurna Events & Cater Logo"
                   width={52}
                   height={52}
+                  loading="lazy"
+                  decoding="async"
                   className="object-contain"
                 />
               </div>
@@ -126,6 +78,7 @@ export default function Footer() {
             <div className="flex space-x-4">
               <a
                 href={config.social.facebook}
+                aria-label="Follow us on Facebook"
                 className="w-10 h-10 bg-white/10 hover:bg-amber-500 rounded-full flex items-center justify-center transition"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -134,6 +87,7 @@ export default function Footer() {
               </a>
               <a
                 href={config.social.instagram}
+                aria-label="Follow us on Instagram"
                 className="w-10 h-10 bg-white/10 hover:bg-amber-500 rounded-full flex items-center justify-center transition"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -142,6 +96,7 @@ export default function Footer() {
               </a>
               <a
                 href={config.social.youtube}
+                aria-label="Subscribe on YouTube"
                 className="w-10 h-10 bg-white/10 hover:bg-amber-500 rounded-full flex items-center justify-center transition"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -150,6 +105,7 @@ export default function Footer() {
               </a>
               <a
                 href={config.social.linkedin}
+                aria-label="Connect on LinkedIn"
                 className="w-10 h-10 bg-white/10 hover:bg-amber-500 rounded-full flex items-center justify-center transition"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -161,9 +117,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-lg mb-6 text-amber-400">
+            <h3 className="font-bold text-lg mb-6 text-amber-400">
               Quick Links
-            </h4>
+            </h3>
             <div className="space-y-3">
               <Link
                 href="/"
@@ -200,9 +156,9 @@ export default function Footer() {
 
           {/* Business Hours */}
           <div>
-            <h4 className="font-bold text-lg mb-6 text-amber-400">
+            <h3 className="font-bold text-lg mb-6 text-amber-400">
               Business Hours
-            </h4>
+            </h3>
             <div className="space-y-3 text-gray-300">
               <div className="flex justify-between">
                 <span>Mon - Fri:</span>
